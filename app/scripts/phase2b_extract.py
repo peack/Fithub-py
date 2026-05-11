@@ -21,6 +21,7 @@ llm = OpenAI(api_key="no-key", base_url="http://localhost:8081/v1")
 # MODEL = "Qwen3-4B-Instruct-2507-Q4_K_M"
 MODEL = "google_gemma-3-4b-it-Q4_K_M.gguf"
 TEXT_LIMIT = 6000
+MAX_TOKENS = 2000
 
 # ── Prompts ───────────────────────────────────────────────────────────────────
 SYSTEM_PROMPT = """You are a fitness document analyzer.
@@ -41,17 +42,20 @@ Return exactly this JSON structure:
 {{
   "tags": {{
     "goal": [],
-    "level": "",
+    "level": [],
     "equipment": [],
-    "days_per_week": null,
-    "duration_weeks": null
+    "gender_focus": "",
+    "duration_weeks": null,
+    "sessions_per_week": null,
+    "days_per_week": null
   }},
   "blocks": [
     {{
       "block_type": "",
       "title": "",
       "has_variables": false,
-      "content_summary": ""
+      "content_summary": "",
+      "split_type": ""
     }}
   ],
   "has_renderable_content": true
@@ -60,38 +64,22 @@ Return exactly this JSON structure:
     instructions = {
         "workout_program": """
 Focus on detecting:
-- goals: any of [strength, hypertrophy, fat_loss, endurance, athletic, general_fitness]
-- level: one of [beginner, intermediate, advanced, all]
+- goal: any of [strength, hypertrophy, fat_loss, endurance, athletic, general_fitness]
+- level: any of [beginner, intermediate, advanced, all]
 - equipment: any of [barbell, dumbbells, cables, machines, bodyweight, kettlebells, bands, rings]
-- block_type: prioritize [schedule, variable_table, step_list, progress_marker, tip_list, swap_list]
+- gender_focus: one of [neutral, male, female]
+- duration_weeks: integer if stated, else null
+- sessions_per_week: integer if stated, else null
+- days_per_week: integer if stated, else null
+- block_type: one of [schedule, variable_table, step_list, progress_marker, tip_list, swap_list, info_card, introduction]
+- split_type per block: one of [full_body, upper_lower, ppl, bro_split, arnold, conjugate, circuit, hiit, emom, amrap, athletic, custom, unknown]
 - has_variables: true if block contains sets/reps/weight/rest/tempo values
-- Extract every distinct section as its own block
-- Extract maximum 8 most important blocks only
-- Skip redundant or near-identical sections""",
-        "nutrition_guide": """
-Focus on detecting:
-- goals: any of [fat_loss, muscle_gain, performance, health, body_recomposition]
-- level: one of [beginner, intermediate, advanced, all]
-- equipment: [] (usually empty for nutrition)
-- block_type: prioritize [info_card, tip_list, schedule, variable_table, swap_list]
-- has_variables: true if block contains calories/macros/portions/timing values
-- Extract every distinct section as its own block
-- Extract maximum 8 most important blocks only
-- Skip redundant or near-identical sections""",
-        "recipe_book": """
-Focus on detecting:
-- goals: any of [fat_loss, muscle_gain, performance, health, budget_friendly]
-- level: one of [beginner, intermediate, advanced] (cooking complexity)
-- equipment: any cooking equipment explicitly mentioned
-- block_type: prioritize [ingredient_list, step_list, swap_list, info_card, variable_table]
-- has_variables: true if block contains amounts/units/temperatures/timing
-- Extract every distinct recipe or section as its own block
-- Extract maximum 8 most important blocks only
-- Skip redundant or near-identical sections""",
+- Maximum 8 blocks, most important and unique sections only
+- Skip redundant or near-identical sections
+- content_summary: 5 words max""",
     }
 
-    doc_type_key = doc_type if doc_type in instructions else "workout_program"
-    return base + instructions[doc_type_key]
+    return base + instructions.get(doc_type, instructions["workout_program"])
 
 
 # ── LLM Call ──────────────────────────────────────────────────────────────────
@@ -104,7 +92,7 @@ def extract_structure(doc_type: str, text: str) -> dict:
                 {"role": "user", "content": build_prompt(doc_type, text)},
             ],
             temperature=0.1,
-            max_tokens=10000,
+            max_tokens=MAX_TOKENS,
         )
         raw = response.choices[0].message.content.strip()
         print(f"DEBUG raw response:\n{raw}\n---")
@@ -130,22 +118,24 @@ def extract_structure(doc_type: str, text: str) -> dict:
 
 # ── DB Writes ─────────────────────────────────────────────────────────────────
 def write_tags(document_id: str, tags: dict):
-    db.table("fithub_tags").insert(
+    db.table("fithub_workout_tags").insert(
         {
             "document_id": document_id,
             "goal": tags.get("goal", []),
-            "level": [tags["level"]] if tags.get("level") else [],
+            "level": [tags["level"]]
+            if isinstance(tags.get("level"), str)
+            else tags.get("level", []),
             "equipment": tags.get("equipment", []),
-            "split_type": None,
+            "gender_focus": tags.get("gender_focus", "neutral"),
             "duration_weeks": tags.get("duration_weeks"),
-            "gender_focus": tags.get("gender_focus"),
-            "diet_type": [],
+            "sessions_per_week": tags.get("sessions_per_week"),
+            "days_per_week": tags.get("days_per_week"),
         }
     ).execute()
 
 
 def write_blocks(document_id: str, blocks: list):
-    for block in blocks:
+    for i, block in enumerate(blocks):
         db.table("fithub_sections").insert(
             {
                 "document_id": document_id,
@@ -154,6 +144,8 @@ def write_blocks(document_id: str, blocks: list):
                 "heading": block.get("title"),
                 "has_variables": block.get("has_variables", False),
                 "content_summary": block.get("content_summary"),
+                "split_type": block.get("split_type"),
+                "sequence_order": i,
                 "raw_content": None,
                 "structured_data": None,
             }
@@ -168,11 +160,11 @@ def update_doc_status(document_id: str, has_renderable: bool):
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 def get_pending_docs():
-    """Fetch ingested docs that haven't been structured yet."""
     result = (
         db.table("fithub_documents")
         .select("id, filename, detected_type")
         .eq("status", "ingested")
+        .eq("detected_type", "workout_program")
         .execute()
     )
     return result.data
@@ -208,14 +200,14 @@ def get_raw_text(document_id: str) -> str:
 def main():
     # Filter to supported types
     supported = {"workout_program", "nutrition_guide", "recipe_book"}
-    docs = get_test_docs()
+    docs = get_pending_docs()
     # docs = [d for d in get_pending_docs() if d["detected_type"] in supported]
     print(f"Docs to structure: {len(docs)}\n")
 
     ok = skipped = errors = 0
 
     # for i, doc in enumerate(docs, 1):
-    for i, doc in enumerate(docs[:5], 1):
+    for i, doc in enumerate(docs, 1):
         doc_id = doc["id"]
         filename = doc["filename"]
         doc_type = doc["detected_type"]
@@ -239,18 +231,21 @@ def main():
 
         # Write to DB
         try:
-            # write_tags(doc_id, result.get("tags", {}))
-            # write_blocks(doc_id, result.get("blocks", []))
-            # update_doc_status(doc_id, result.get("has_renderable_content", False))
+            write_tags(doc_id, result.get("tags", {}))
+            write_blocks(doc_id, result.get("blocks", []))
+            update_doc_status(doc_id, result.get("has_renderable_content", False))
 
             block_count = len(result.get("blocks", []))
             print(f"         → {block_count} blocks, tags written")
             ok += 1
+            print(
+                f"[{i}/{len(docs)}] {filename} → {block_count} blocks written",
+                flush=True,
+            )
 
         except Exception as e:
             print(f"         → DB write error: {e}")
             errors += 1
-
     print(f"\nDone. ok={ok}, skipped={skipped}, errors={errors}")
 
 
