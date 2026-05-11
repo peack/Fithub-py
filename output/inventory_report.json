@@ -1,0 +1,981 @@
+{
+    "total_pdfs": 548,
+    "total_pages": 33113,
+    "average_pages_per_pdf": 60.43,
+    "folders": {
+        "---Start Here to Check If Your Guide Is Already Here---": {
+            "pdf_count": 1,
+            "pages": 33
+        },
+        "---Upload New Guides Here---": {
+            "pdf_count": 12,
+            "pages": 131
+        },
+        "1UP Nutrition": {
+            "pdf_count": 1,
+            "pages": 68
+        },
+        "A Workout Routine": {
+            "pdf_count": 1,
+            "pages": 20
+        },
+        "Abby Pollock": {
+            "pdf_count": 1,
+            "pages": 16
+        },
+        "Active Jacquelyn": {
+            "pdf_count": 2,
+            "pages": 33
+        },
+        "Ajahzi Gardner": {
+            "pdf_count": 2,
+            "pages": 187
+        },
+        "Alexa Jean": {
+            "pdf_count": 2,
+            "pages": 56
+        },
+        "Alexa Stanco": {
+            "pdf_count": 3,
+            "pages": 134
+        },
+        "Alyson Michelle": {
+            "pdf_count": 2,
+            "pages": 51
+        },
+        "Alyssa K. Fitness": {
+            "pdf_count": 1,
+            "pages": 78
+        },
+        "Amanda Bisk": {
+            "pdf_count": 3,
+            "pages": 405
+        },
+        "Amanda Bucci": {
+            "pdf_count": 1,
+            "pages": 49
+        },
+        "Amanda Cerny": {
+            "pdf_count": 1,
+            "pages": 9
+        },
+        "Amanda Finnie": {
+            "pdf_count": 1,
+            "pages": 50
+        },
+        "Amanda Lee": {
+            "pdf_count": 1,
+            "pages": 22
+        },
+        "Amber Gianna": {
+            "pdf_count": 1,
+            "pages": 26
+        },
+        "Amber Good": {
+            "pdf_count": 1,
+            "pages": 2
+        },
+        "Ana Cheri": {
+            "pdf_count": 3,
+            "pages": 108
+        },
+        "Andrea Esquer": {
+            "pdf_count": 1,
+            "pages": 24
+        },
+        "Andrea Holyhouse": {
+            "pdf_count": 1,
+            "pages": 30
+        },
+        "Anna Victoria": {
+            "pdf_count": 5,
+            "pages": 562
+        },
+        "Annabelle Hayes": {
+            "pdf_count": 1,
+            "pages": 10
+        },
+        "Arianna Dantone": {
+            "pdf_count": 1,
+            "pages": 6
+        },
+        "Ashleigh Jordan": {
+            "pdf_count": 2,
+            "pages": 29
+        },
+        "Ashley Barron": {
+            "pdf_count": 1,
+            "pages": 46
+        },
+        "Ashley Horner": {
+            "pdf_count": 12,
+            "pages": 696
+        },
+        "Ashy Bines": {
+            "pdf_count": 8,
+            "pages": 311
+        },
+        "Bad Yogi": {
+            "pdf_count": 1,
+            "pages": 10
+        },
+        "Beautiful to the Core": {
+            "pdf_count": 1,
+            "pages": 85
+        },
+        "Becca Sills": {
+            "pdf_count": 3,
+            "pages": 7
+        },
+        "Bela Fernandez": {
+            "pdf_count": 1,
+            "pages": 189
+        },
+        "Bella Rahbek": {
+            "pdf_count": 1,
+            "pages": 28
+        },
+        "Ben Pulaski": {
+            "pdf_count": 1,
+            "pages": 49
+        },
+        "Beverley Chang": {
+            "pdf_count": 1,
+            "pages": 76
+        },
+        "Bianca Taylor": {
+            "pdf_count": 1,
+            "pages": 25
+        },
+        "Blogilates": {
+            "pdf_count": 6,
+            "pages": 166
+        },
+        "Bodibiday": {
+            "pdf_count": 4,
+            "pages": 354
+        },
+        "Bodies by Rachel": {
+            "pdf_count": 30,
+            "pages": 894
+        },
+        "Body by Tati": {
+            "pdf_count": 1,
+            "pages": 43
+        },
+        "Body Conditioning": {
+            "pdf_count": 1,
+            "pages": 20
+        },
+        "Body Fit Balance": {
+            "pdf_count": 2,
+            "pages": 70
+        },
+        "Bodyboss": {
+            "pdf_count": 2,
+            "pages": 324
+        },
+        "Bootcamp Noosa": {
+            "pdf_count": 1,
+            "pages": 20
+        },
+        "Bradley Martyn": {
+            "pdf_count": 1,
+            "pages": 72
+        },
+        "Bret Contreras": {
+            "pdf_count": 3,
+            "pages": 53
+        },
+        "Brianna K. Fitness": {
+            "pdf_count": 9,
+            "pages": 132
+        },
+        "Bribaebee": {
+            "pdf_count": 1,
+            "pages": 16
+        },
+        "Brittany Dawn": {
+            "pdf_count": 1,
+            "pages": 3
+        },
+        "Brittany Lesser": {
+            "pdf_count": 2,
+            "pages": 85
+        },
+        "Brittany Lupton": {
+            "pdf_count": 1,
+            "pages": 118
+        },
+        "Brittany Perille": {
+            "pdf_count": 1,
+            "pages": 21
+        },
+        "Brittany Phelps": {
+            "pdf_count": 1,
+            "pages": 34
+        },
+        "Brittne Babe": {
+            "pdf_count": 5,
+            "pages": 74
+        },
+        "Buffbunny": {
+            "pdf_count": 3,
+            "pages": 39
+        },
+        "Busybee": {
+            "pdf_count": 4,
+            "pages": 77
+        },
+        "Caitlin Rice": {
+            "pdf_count": 1,
+            "pages": 5
+        },
+        "Cali Bett": {
+            "pdf_count": 1,
+            "pages": 10
+        },
+        "Cali Fuller": {
+            "pdf_count": 2,
+            "pages": 45
+        },
+        "Cambrie Schroder": {
+            "pdf_count": 2,
+            "pages": 29
+        },
+        "Capri Curves": {
+            "pdf_count": 1,
+            "pages": 32
+        },
+        "Carol Saraiva": {
+            "pdf_count": 1,
+            "pages": 4
+        },
+        "Caroline O_Mahony": {
+            "pdf_count": 1,
+            "pages": 30
+        },
+        "Cavino Johnson": {
+            "pdf_count": 1,
+            "pages": 22
+        },
+        "Chontel Duncan": {
+            "pdf_count": 2,
+            "pages": 51
+        },
+        "Chris Bumstead": {
+            "pdf_count": 1,
+            "pages": 16
+        },
+        "Chrissy King": {
+            "pdf_count": 1,
+            "pages": 25
+        },
+        "Chrissy Teigen": {
+            "pdf_count": 1,
+            "pages": 426
+        },
+        "Ciara London": {
+            "pdf_count": 1,
+            "pages": 50
+        },
+        "Complete Wellness": {
+            "pdf_count": 1,
+            "pages": 80
+        },
+        "Cristina Capron": {
+            "pdf_count": 1,
+            "pages": 52
+        },
+        "Critical Bench": {
+            "pdf_count": 5,
+            "pages": 153
+        },
+        "Dana Landgren": {
+            "pdf_count": 1,
+            "pages": 50
+        },
+        "Dani Munoz": {
+            "pdf_count": 2,
+            "pages": 83
+        },
+        "Dannibelle": {
+            "pdf_count": 5,
+            "pages": 318
+        },
+        "Darihana Nova": {
+            "pdf_count": 7,
+            "pages": 269
+        },
+        "Dasha Gaivoronski": {
+            "pdf_count": 1,
+            "pages": 2
+        },
+        "Diana Ruiz": {
+            "pdf_count": 4,
+            "pages": 103
+        },
+        "Diets": {
+            "pdf_count": 3,
+            "pages": 99
+        },
+        "Dummies": {
+            "pdf_count": 1,
+            "pages": 434
+        },
+        "Easy Gym": {
+            "pdf_count": 1,
+            "pages": 435
+        },
+        "Eat Run Lift": {
+            "pdf_count": 1,
+            "pages": 67
+        },
+        "Elise_s Bodyshop": {
+            "pdf_count": 1,
+            "pages": 37
+        },
+        "Elizabeth Zaks": {
+            "pdf_count": 2,
+            "pages": 26
+        },
+        "Emily Duncan": {
+            "pdf_count": 1,
+            "pages": 53
+        },
+        "Emily Skye": {
+            "pdf_count": 1,
+            "pages": 168
+        },
+        "Emma Dillon": {
+            "pdf_count": 1,
+            "pages": 62
+        },
+        "Eric Helms": {
+            "pdf_count": 2,
+            "pages": 578
+        },
+        "Fit 2 Fat 2 Fit": {
+            "pdf_count": 3,
+            "pages": 45
+        },
+        "Fit Girls": {
+            "pdf_count": 3,
+            "pages": 393
+        },
+        "Fit Metalhead": {
+            "pdf_count": 1,
+            "pages": 16
+        },
+        "Fitazfk": {
+            "pdf_count": 3,
+            "pages": 188
+        },
+        "Fitness Blender": {
+            "pdf_count": 1,
+            "pages": 75
+        },
+        "Fittlyss": {
+            "pdf_count": 1,
+            "pages": 136
+        },
+        "Freelee the Banana Girl": {
+            "pdf_count": 1,
+            "pages": 217
+        },
+        "Functional Strength Institute": {
+            "pdf_count": 1,
+            "pages": 24
+        },
+        "Gabby Gains": {
+            "pdf_count": 4,
+            "pages": 184
+        },
+        "Gains 4 Girls": {
+            "pdf_count": 1,
+            "pages": 58
+        },
+        "Gains by Brains": {
+            "pdf_count": 1,
+            "pages": 84
+        },
+        "Girls Gone Strong": {
+            "pdf_count": 2,
+            "pages": 16
+        },
+        "Gold_s Gym": {
+            "pdf_count": 2,
+            "pages": 551
+        },
+        "Gordon Ramsay": {
+            "pdf_count": 1,
+            "pages": 386
+        },
+        "Grace Beverley _ B_ND": {
+            "pdf_count": 14,
+            "pages": 693
+        },
+        "Grow w- Jo": {
+            "pdf_count": 2,
+            "pages": 43
+        },
+        "Gymshark": {
+            "pdf_count": 1,
+            "pages": 6
+        },
+        "H _ FK": {
+            "pdf_count": 1,
+            "pages": 7
+        },
+        "Hanna Oeberg": {
+            "pdf_count": 3,
+            "pages": 69
+        },
+        "Hannah Bower": {
+            "pdf_count": 2,
+            "pages": 58
+        },
+        "Hannah Sanders": {
+            "pdf_count": 2,
+            "pages": 111
+        },
+        "Hardcore Ainsley": {
+            "pdf_count": 1,
+            "pages": 45
+        },
+        "Helin Kenzi": {
+            "pdf_count": 1,
+            "pages": 7
+        },
+        "HIIT Burn": {
+            "pdf_count": 1,
+            "pages": 93
+        },
+        "Holly Baxter": {
+            "pdf_count": 2,
+            "pages": 153
+        },
+        "Hope Howard": {
+            "pdf_count": 3,
+            "pages": 104
+        },
+        "IIFYM": {
+            "pdf_count": 1,
+            "pages": 8
+        },
+        "Indi Pole": {
+            "pdf_count": 1,
+            "pages": 10
+        },
+        "Inflexible Yogis": {
+            "pdf_count": 1,
+            "pages": 53
+        },
+        "Jacey Lamb": {
+            "pdf_count": 1,
+            "pages": 12
+        },
+        "Jamie Eason": {
+            "pdf_count": 1,
+            "pages": 95
+        },
+        "Jazmine Garcia": {
+            "pdf_count": 1,
+            "pages": 20
+        },
+        "JC Deen": {
+            "pdf_count": 1,
+            "pages": 16
+        },
+        "Jeff Nippard": {
+            "pdf_count": 6,
+            "pages": 312
+        },
+        "Jelly Devote": {
+            "pdf_count": 1,
+            "pages": 100
+        },
+        "Jem Wolfie": {
+            "pdf_count": 1,
+            "pages": 28
+        },
+        "Jen Ferruggia": {
+            "pdf_count": 1,
+            "pages": 31
+        },
+        "Jen Selter": {
+            "pdf_count": 3,
+            "pages": 36
+        },
+        "Jenna Carmen": {
+            "pdf_count": 1,
+            "pages": 40
+        },
+        "Jeremy Buendia": {
+            "pdf_count": 1,
+            "pages": 26
+        },
+        "Jessica Olie": {
+            "pdf_count": 2,
+            "pages": 175
+        },
+        "Jillian Michaels": {
+            "pdf_count": 1,
+            "pages": 19
+        },
+        "Jim Stoppani": {
+            "pdf_count": 2,
+            "pages": 23
+        },
+        "John Benton": {
+            "pdf_count": 1,
+            "pages": 7
+        },
+        "Journey Junkie": {
+            "pdf_count": 1,
+            "pages": 27
+        },
+        "Kali Burns": {
+            "pdf_count": 2,
+            "pages": 35
+        },
+        "Karina Elle": {
+            "pdf_count": 2,
+            "pages": 5
+        },
+        "Katie Chung Hua": {
+            "pdf_count": 1,
+            "pages": 7
+        },
+        "Katie Corio": {
+            "pdf_count": 1,
+            "pages": 22
+        },
+        "Katie Crewe": {
+            "pdf_count": 1,
+            "pages": 4
+        },
+        "Katie Sonier": {
+            "pdf_count": 2,
+            "pages": 69
+        },
+        "Katrina Wright": {
+            "pdf_count": 2,
+            "pages": 34
+        },
+        "Katy Hearn": {
+            "pdf_count": 2,
+            "pages": 40
+        },
+        "Kayla Itsines": {
+            "pdf_count": 8,
+            "pages": 456
+        },
+        "Kayla Rose Kotecki": {
+            "pdf_count": 1,
+            "pages": 9
+        },
+        "Kelsey Wells": {
+            "pdf_count": 9,
+            "pages": 75
+        },
+        "Kennedy Nease": {
+            "pdf_count": 2,
+            "pages": 105
+        },
+        "Kenzie Burke": {
+            "pdf_count": 1,
+            "pages": 76
+        },
+        "Kim-Julie Hansen": {
+            "pdf_count": 1,
+            "pages": 496
+        },
+        "King Anthony": {
+            "pdf_count": 3,
+            "pages": 64
+        },
+        "Kinobody": {
+            "pdf_count": 3,
+            "pages": 82
+        },
+        "Krissy Cela": {
+            "pdf_count": 6,
+            "pages": 345
+        },
+        "Lauren Gleisberg": {
+            "pdf_count": 7,
+            "pages": 305
+        },
+        "Lauren Simpson": {
+            "pdf_count": 3,
+            "pages": 133
+        },
+        "Layne Norton": {
+            "pdf_count": 1,
+            "pages": 320
+        },
+        "LDNM": {
+            "pdf_count": 1,
+            "pages": 262
+        },
+        "Leah Itsines": {
+            "pdf_count": 1,
+            "pages": 57
+        },
+        "Liezl Jayne Strydom": {
+            "pdf_count": 2,
+            "pages": 176
+        },
+        "Lily Bowman": {
+            "pdf_count": 2,
+            "pages": 99
+        },
+        "Lindsay Nixon": {
+            "pdf_count": 1,
+            "pages": 914
+        },
+        "Linn Lowes": {
+            "pdf_count": 5,
+            "pages": 72
+        },
+        "Lisa Fit": {
+            "pdf_count": 5,
+            "pages": 120
+        },
+        "Lisa Lillien": {
+            "pdf_count": 1,
+            "pages": 296
+        },
+        "Living Moving Breathing": {
+            "pdf_count": 1,
+            "pages": 186
+        },
+        "Love Sweat Fitness": {
+            "pdf_count": 1,
+            "pages": 116
+        },
+        "Luxe Fitness": {
+            "pdf_count": 1,
+            "pages": 77
+        },
+        "Luz Guerrero": {
+            "pdf_count": 1,
+            "pages": 40
+        },
+        "Mack Fit": {
+            "pdf_count": 1,
+            "pages": 13
+        },
+        "Madalin Giorgetta": {
+            "pdf_count": 2,
+            "pages": 287
+        },
+        "Madeline Moves": {
+            "pdf_count": 1,
+            "pages": 58
+        },
+        "Madison Ginley": {
+            "pdf_count": 9,
+            "pages": 348
+        },
+        "Malin Malle": {
+            "pdf_count": 1,
+            "pages": 12
+        },
+        "Mari Llewellyn": {
+            "pdf_count": 2,
+            "pages": 105
+        },
+        "Marissa Rivero": {
+            "pdf_count": 1,
+            "pages": 9
+        },
+        "Mark Carroll": {
+            "pdf_count": 4,
+            "pages": 360
+        },
+        "Mark Lauren": {
+            "pdf_count": 1,
+            "pages": 182
+        },
+        "Maryana Dvorska": {
+            "pdf_count": 1,
+            "pages": 25
+        },
+        "Megan Schadler": {
+            "pdf_count": 1,
+            "pages": 15
+        },
+        "Meggan Grubb": {
+            "pdf_count": 2,
+            "pages": 143
+        },
+        "Megsquats": {
+            "pdf_count": 2,
+            "pages": 123
+        },
+        "Mel G. Fit": {
+            "pdf_count": 1,
+            "pages": 32
+        },
+        "Melissa Delport": {
+            "pdf_count": 1,
+            "pages": 364
+        },
+        "Men _ Women_s Health": {
+            "pdf_count": 3,
+            "pages": 3180
+        },
+        "Michelle McDaniel": {
+            "pdf_count": 1,
+            "pages": 24
+        },
+        "Michie Peachie": {
+            "pdf_count": 1,
+            "pages": 10
+        },
+        "Mind Over Munch": {
+            "pdf_count": 3,
+            "pages": 373
+        },
+        "Mind Pump": {
+            "pdf_count": 3,
+            "pages": 29
+        },
+        "Mini But Mighty": {
+            "pdf_count": 1,
+            "pages": 35
+        },
+        "Moana Bikini": {
+            "pdf_count": 2,
+            "pages": 450
+        },
+        "Mr. Yoga": {
+            "pdf_count": 1,
+            "pages": 1132
+        },
+        "Naomi Whittel": {
+            "pdf_count": 1,
+            "pages": 28
+        },
+        "Nastassia Ponomarenko": {
+            "pdf_count": 1,
+            "pages": 33
+        },
+        "Natacha Oceane": {
+            "pdf_count": 9,
+            "pages": 374
+        },
+        "Natt B. Fit": {
+            "pdf_count": 2,
+            "pages": 88
+        },
+        "Naturally Stefanie": {
+            "pdf_count": 2,
+            "pages": 25
+        },
+        "Nerd Fitness": {
+            "pdf_count": 1,
+            "pages": 44
+        },
+        "Nikki Blackketter": {
+            "pdf_count": 6,
+            "pages": 84
+        },
+        "Paige Hathaway": {
+            "pdf_count": 3,
+            "pages": 74
+        },
+        "Paige Reilly": {
+            "pdf_count": 2,
+            "pages": 20
+        },
+        "Pao_s Fit World": {
+            "pdf_count": 1,
+            "pages": 265
+        },
+        "Pilates Body": {
+            "pdf_count": 1,
+            "pages": 204
+        },
+        "Pineapple Brat": {
+            "pdf_count": 2,
+            "pages": 111
+        },
+        "Plant-Based Lifestyle Solutions": {
+            "pdf_count": 1,
+            "pages": 43
+        },
+        "Rachel Attard": {
+            "pdf_count": 8,
+            "pages": 563
+        },
+        "Ricky Verdugo": {
+            "pdf_count": 2,
+            "pages": 208
+        },
+        "Robin Gallant": {
+            "pdf_count": 1,
+            "pages": 8
+        },
+        "Rudy Mawer": {
+            "pdf_count": 1,
+            "pages": 31
+        },
+        "Sabrina Simma": {
+            "pdf_count": 1,
+            "pages": 8
+        },
+        "Sami Bossert": {
+            "pdf_count": 1,
+            "pages": 16
+        },
+        "Sami Clarke": {
+            "pdf_count": 2,
+            "pages": 10
+        },
+        "Sanna Maria": {
+            "pdf_count": 1,
+            "pages": 53
+        },
+        "Sarah Lynn": {
+            "pdf_count": 1,
+            "pages": 100
+        },
+        "Sarah Stage": {
+            "pdf_count": 1,
+            "pages": 26
+        },
+        "Sarah_s Day": {
+            "pdf_count": 1,
+            "pages": 92
+        },
+        "Shredz": {
+            "pdf_count": 1,
+            "pages": 14
+        },
+        "Simply Shredded": {
+            "pdf_count": 1,
+            "pages": 68
+        },
+        "Sinead Disaya": {
+            "pdf_count": 4,
+            "pages": 202
+        },
+        "Sjana Elise": {
+            "pdf_count": 3,
+            "pages": 7
+        },
+        "Skinny Confidential": {
+            "pdf_count": 3,
+            "pages": 266
+        },
+        "Sonia Tlev": {
+            "pdf_count": 2,
+            "pages": 111
+        },
+        "Soph Active Life": {
+            "pdf_count": 1,
+            "pages": 12
+        },
+        "Sophie Aris": {
+            "pdf_count": 1,
+            "pages": 14
+        },
+        "Sophie Gray": {
+            "pdf_count": 1,
+            "pages": 41
+        },
+        "Sophie Guidolin": {
+            "pdf_count": 1,
+            "pages": 180
+        },
+        "Soraya Tedde": {
+            "pdf_count": 1,
+            "pages": 41
+        },
+        "Southern Yogi": {
+            "pdf_count": 2,
+            "pages": 84
+        },
+        "Stefanie Williams": {
+            "pdf_count": 3,
+            "pages": 210
+        },
+        "Stephanie Buttermore": {
+            "pdf_count": 2,
+            "pages": 233
+        },
+        "Stephanie Sanzo": {
+            "pdf_count": 4,
+            "pages": 76
+        },
+        "Steve Cotter": {
+            "pdf_count": 1,
+            "pages": 224
+        },
+        "Sumeet Sahni": {
+            "pdf_count": 1,
+            "pages": 21
+        },
+        "Suzie B": {
+            "pdf_count": 3,
+            "pages": 68
+        },
+        "Tammy Hembrow": {
+            "pdf_count": 4,
+            "pages": 80
+        },
+        "Tone It Up": {
+            "pdf_count": 3,
+            "pages": 475
+        },
+        "Travel Strong": {
+            "pdf_count": 1,
+            "pages": 14
+        },
+        "Ulisses": {
+            "pdf_count": 1,
+            "pages": 30
+        },
+        "Vegan Muscle System": {
+            "pdf_count": 1,
+            "pages": 4
+        },
+        "Veronica Grace": {
+            "pdf_count": 1,
+            "pages": 150
+        },
+        "Vicky Justiz": {
+            "pdf_count": 1,
+            "pages": 60
+        },
+        "Whitney Simmons": {
+            "pdf_count": 1,
+            "pages": 4
+        },
+        "Women_s Best": {
+            "pdf_count": 1,
+            "pages": 87
+        },
+        "Workouts by Katya": {
+            "pdf_count": 7,
+            "pages": 218
+        },
+        "Zoe Happy Fit": {
+            "pdf_count": 1,
+            "pages": 15
+        },
+        "Zoe Rodriguez": {
+            "pdf_count": 10,
+            "pages": 300
+        }
+    },
+    "problem_files": [
+        {
+            "file": "C:\\Project\\Fithub\\pdfs\\Cheap Lazy Vegan\\Cheap Lazy Vegan Recipes.pdf",
+            "error": "Cannot open empty file: filename='C:\\\\Project\\\\Fithub\\\\pdfs\\\\Cheap Lazy Vegan\\\\Cheap Lazy Vegan Recipes.pdf'."
+        }
+    ]
+}
