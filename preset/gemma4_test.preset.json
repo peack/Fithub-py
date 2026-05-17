@@ -1,0 +1,32 @@
+{
+  "identifier": "@local:gemma4-26b",
+  "name": "Gemma4-26B",
+  "changed": false,
+  "operation": {
+    "fields": [
+      {
+        "key": "llm.prediction.temperature",
+        "value": 1.0
+      },
+      {
+        "key": "llm.prediction.topKSampling",
+        "value": 64
+      },
+      {
+        "key": "llm.prediction.topPSampling",
+        "value": 0.95
+      },
+      {
+        "key": "llm.prediction.repeatPenalty",
+        "value": 1.0
+      },
+      {
+        "key": "llm.prediction.maxTokens",
+        "value": 4000
+      }
+    ]
+  },
+  "load": {
+    "fields": []
+  }
+}

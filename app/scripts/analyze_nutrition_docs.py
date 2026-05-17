@@ -1,3 +1,175 @@
+# app/scripts/analyze_nutrition_docs.py
+import json
+import os
+import re
+from pathlib import Path
+
+from dotenv import load_dotenv
+from openai import OpenAI
+from supabase import create_client
+from tqdm import tqdm
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+SCRIPT_DIR = Path(__file__).parent
+APP_DIR = SCRIPT_DIR.parent
+PROJECT_DIR = APP_DIR.parent
+
+load_dotenv(dotenv_path=APP_DIR / ".env")
+
+# ── Clients ───────────────────────────────────────────────────────────────────
+db = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_SERVICE_KEY"))
+llm = OpenAI(api_key="no-key", base_url="http://localhost:8080/v1")
+MODEL = os.getenv("BIG_QWEN_MODEL")  # check /v1/models for exact string
+MAX_TOKENS = 10000
+
+# ── Sampling config ───────────────────────────────────────────────────────────
+SKIP_START = 2000
+TOC_SCAN = 4000
+SAMPLE_EARLY = 2000
+SAMPLE_MIDDLE = 4000
+SAMPLE_END = 2000
+BATCH_SIZE = 10
+
+# ── Output paths ──────────────────────────────────────────────────────────────
+OUTPUT_DIR = PROJECT_DIR / "output" / "nutrition_analysis"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+COMBINED_PATH = OUTPUT_DIR / "combined_analysis.json"
+PREPARED_CACHE = OUTPUT_DIR / "prepared_docs.json"
+
+
+# ── Helpers ───────────────────────────────────────────────────────────────────
+def get_nutrition_docs() -> list:
+    result = (
+        db.table("fithub_documents")
+        .select("id, filename, detected_type, structure_notes, confidence")
+        .eq("detected_type", "nutrition_guide")
+        .execute()
+    )
+    return result.data
+
+
+def get_full_text(document_id: str) -> str:
+    result = (
+        db.table("fithub_raw_text")
+        .select("full_text")
+        .eq("document_id", document_id)
+        .single()
+        .execute()
+    )
+    return result.data.get("full_text", "") if result.data else ""
+
+
+def extract_toc(text: str) -> str | None:
+    sample = text[:TOC_SCAN]
+    sample_lower = sample.lower()
+
+    toc_patterns = [
+        r"table of contents",
+        r"contents\s*\n",
+        r"chapter \d+",
+        r"\d+\.\s+[A-Z][a-z]+.{0,40}\n.{0,10}\d+\.\s+[A-Z]",
+        r"\.{4,}\s*\d+",
+    ]
+
+    for pattern in toc_patterns:
+        match = re.search(pattern, sample_lower)
+        if match:
+            start = max(0, match.start() - 50)
+            return sample[start : start + 1500].strip()
+
+    return None
+
+
+def score_quality(text: str) -> float:
+    t = text.lower()
+
+    signals = [
+        bool(re.search(r"\d+\.?\d*\s*(g|mg|kcal|cal|oz|lb|kg|%)", t)),
+        bool(
+            re.search(r"(protein|carb|fat).{0,20}\d+g|\d+g.{0,20}(protein|carb|fat)", t)
+        ),
+        bool(re.search(r"(breakfast|lunch|dinner|snack|meal \d+)", t)),
+        bool(re.search(r"week \d+|phase \d+|day \d+", t)),
+        bool(re.search(r"(tdee|calori|deficit|surplus|maintenance)", t)),
+        bool(re.search(r"(pre.workout|post.workout|fasted|upon waking)", t)),
+        bool(re.search(r"(chicken|rice|oats|eggs|salmon|turkey|beef|potato)", t)),
+    ]
+
+    fluff_count = len(
+        re.findall(
+            r"(disclaimer|all rights reserved|consult.*physician|not.*medical advice)",
+            t,
+        )
+    )
+
+    raw_score = sum(signals) / len(signals)
+    penalty = min(fluff_count * 0.05, 0.3)
+    return round(raw_score * (1 - penalty), 2)
+
+
+def build_sample(text: str) -> dict:
+    toc = extract_toc(text)
+    body = text[SKIP_START:]
+    body_len = len(body)
+
+    if body_len < 500:
+        return {"toc": toc, "sample": text[:500]}
+
+    third = body_len // 3
+    early = body[:SAMPLE_EARLY]
+    middle = body[third - SAMPLE_MIDDLE // 2 : third + SAMPLE_MIDDLE // 2]
+    end = body[-SAMPLE_END:]
+
+    sample = f"{early}\n[...]\n{middle}\n[...]\n{end}"
+    return {"toc": toc, "sample": sample}
+
+
+def build_batch_prompt(batch: list) -> str:
+    docs_text = ""
+    for i, doc in enumerate(batch, 1):
+        toc_section = f"TOC:\n{doc['toc']}\n" if doc.get("toc") else "TOC: not found\n"
+        docs_text += f"""
+[DOC {i}]
+File: {doc["filename"]}
+Calculated Quality Score: {doc["calculated_score"]}
+{toc_section}
+Sample:
+{doc["sample"]}
+{"=" * 60}
+"""
+
+    return f"""/no_think
+You are analyzing {len(batch)} fitness nutrition documents.
+For each document identify its structure and extraction potential.
+
+{docs_text}
+
+Respond ONLY with valid JSON — no markdown, no preamble:
+{{
+  "documents": [
+    {{
+      "filename": "",
+      "quality_assessment": "high|medium|low",
+      "quality_notes": "one sentence",
+      "extraction_tier": "deep|standard|summary_only|skip",
+      "detected_patterns": [],
+      "extractable_fields": [],
+      "ui_components": [],
+      "has_toc": false,
+      "notes": ""
+    }}
+  ],
+  "batch_patterns": [
+    {{
+      "name": "",
+      "frequency": "X of {len(batch)} docs",
+      "extractable_fields": [],
+      "ui_component": ""
+    }}
+  ]
+}}"""
+
+
 def main():
     from tqdm import tqdm
 
